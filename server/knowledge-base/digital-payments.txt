@@ -1,0 +1,68 @@
+# Digital Payments and UPI Onboarding Guide for Street Vendors
+
+## Why Accept Digital Payments?
+- Never lose a sale because a customer has no cash
+- Faster transactions — no change required
+- Build transaction history for bank loans
+- Earn cashback and incentives from PM SVANidhi
+- Safe — no risk of counterfeit notes
+- Easy to track daily income
+
+## What is UPI?
+Unified Payments Interface (UPI) allows instant money transfer between bank accounts through a mobile phone. Key UPI apps: PhonePe, Google Pay (GPay), Paytm, BHIM UPI, Amazon Pay.
+
+## How to Set Up UPI as a Vendor
+
+### Step 1: Requirements
+- Smartphone (Android or iPhone)
+- Bank account (savings account)
+- Mobile number linked to bank account
+- Aadhaar card
+
+### Step 2: Create a UPI Account
+Option A — PhonePe:
+1. Download PhonePe from Play Store or App Store
+2. Register with mobile number linked to your bank
+3. Select your bank and set UPI PIN using debit card last 6 digits + expiry
+4. Your UPI ID will be yourmobile@ybl
+
+Option B — Google Pay:
+1. Download Google Pay
+2. Sign in with Google account
+3. Link your bank account
+4. Set UPI PIN
+
+### Step 3: Create Your QR Code
+1. Open PhonePe / GPay / Paytm
+2. Go to "Accept Payments" or "Merchant" section
+3. Enter business name
+4. Download and print your QR code
+
+### Step 4: Display QR Code
+Print QR code and laminate it. Place it at your stall where customers can see it clearly.
+
+## How Customers Pay You
+1. Customer opens any UPI app
+2. Scans your QR code
+3. Enters amount
+4. Confirms payment
+5. You receive instant notification
+
+## Free Tools for Vendors
+- BHIM app: Free government UPI app at bhimupi.org.in
+- Paytm for Business: Free QR code, payment tracking, settlement to bank account
+- PhonePe for Business: Instant settlement, digital record of all payments
+
+## Merchant Account Benefits
+- Separate merchant QR code
+- See all incoming payments in one place
+- Download daily/monthly transaction report
+- No MDR (Merchant Discount Rate) for UPI transactions — completely free
+
+## Security Tips
+- Never share your UPI PIN with anyone
+- You only need to scan QR to RECEIVE money — not send
+- If someone asks you to enter PIN to receive payment, it is fraud
+- Verify the amount shown on screen before confirming
+
+Note: Instructions may vary slightly by app version. Refer to official app guides for latest steps.

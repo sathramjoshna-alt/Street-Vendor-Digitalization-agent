@@ -1,0 +1,52 @@
+# MSME Registration and Udyam Registration Guide
+
+## What is Udyam Registration?
+Udyam Registration is the official MSME registration process introduced by the Ministry of MSME, Government of India. It replaced the old Udyog Aadhaar registration from July 1, 2020.
+
+## Who Should Register?
+- Micro enterprises: Investment up to Rs. 1 crore and turnover up to Rs. 5 crore
+- Small enterprises: Investment up to Rs. 10 crore and turnover up to Rs. 50 crore
+- Medium enterprises: Investment up to Rs. 50 crore and turnover up to Rs. 250 crore
+
+Most street vendors and micro-entrepreneurs qualify as Micro enterprises.
+
+## Benefits of Udyam Registration
+1. Priority sector lending — banks must give loans to MSMEs at lower interest rates
+2. Protection against delayed payments from buyers (MSMED Act)
+3. Subsidy on patent registration (50%)
+4. Subsidy on ISO certification
+5. Preference in government procurement tenders
+6. Access to Credit Guarantee Fund Trust (CGTMSE) — collateral-free loans up to Rs. 2 crore
+7. Reduced electricity tariffs in some states
+8. Reimbursement of ISO certification charges
+9. Special state government incentives for MSMEs
+
+## Documents Required
+- Aadhaar card of the owner (mandatory)
+- PAN card
+- GSTIN (if applicable)
+- Bank account details
+- Business address proof
+
+## How to Register
+Step 1: Visit udyamregistration.gov.in
+Step 2: Click "For New Entrepreneurs who are not Registered as MSME or those with EM-II"
+Step 3: Enter Aadhaar number and validate with OTP
+Step 4: Fill in business details (name, type, NIC code, investment, turnover)
+Step 5: Submit and download Udyam Registration Certificate (free, instant)
+
+Note: Registration is completely free. Beware of websites charging fees for Udyam registration.
+
+## NIC Code for Common Street Vendor Businesses
+- Fruits and vegetables: 47112
+- Street food / snacks: 56103
+- Garments and clothing: 47510
+- Footwear: 47721
+- Mobile accessories: 47430
+
+## MSME Loan Options
+- CGTMSE: Collateral-free loans up to Rs. 2 crore through banks
+- MUDRA: Micro units development and refinance agency loans
+- Credit Link Capital Subsidy Scheme: 15% upfront capital subsidy on technology upgradation
+
+Note: All registration details and benefits should be verified from udyamregistration.gov.in as policies may change.

@@ -1,0 +1,54 @@
+# QR Payment Safety Guide for Street Vendors
+
+## Common QR Code Frauds to Avoid
+
+### Fraud 1: Fake QR Code Swap
+Fraudsters replace your QR code with their own QR code. Payments go to their account.
+Prevention: Check your QR code daily. Mark your QR code with a unique stamp or sign. Laminate it so tampering is obvious.
+
+### Fraud 2: "Scan to Send Money" Trick
+Fraudster says they want to send you a large amount and asks you to scan their QR.
+Truth: Scanning a QR code and entering your UPI PIN SENDS money — it does not receive it.
+Rule: You NEVER need to scan anything or enter your PIN to RECEIVE payments. Customers scan YOUR code.
+
+### Fraud 3: Screenshot QR Fraud
+Customer shows a screenshot of payment that was never actually made.
+Prevention: Always check your UPI app for actual payment notification before handing over goods. Wait for the green tick confirmation.
+
+### Fraud 4: Payment Request Fraud
+Someone sends a "collect request" asking you to approve a payment to your account.
+Truth: Approving a collect request SENDS money from you to them.
+Rule: Never approve collect requests from strangers.
+
+### Fraud 5: Fake Payment SMS
+Fraudsters send fake SMS pretending payment was made.
+Prevention: Only trust the official UPI app notification, not SMS alone.
+
+## Safe Payment Practices
+
+Before Completing a Transaction:
+1. Show your QR code to the customer
+2. Ask customer to scan and enter amount
+3. Wait for the payment notification in your app
+4. Confirm the amount matches what was expected
+5. Show the green confirmation to the customer
+6. Only then hand over goods or provide service
+
+Daily Security Routine:
+- Check your QR code in the morning before opening
+- Verify your QR code is your own (check that payments come to your account)
+- Check your bank balance at end of day matches total received
+- Report any discrepancy to your bank immediately
+
+What to Do If Fraud Happens:
+1. Call bank helpline immediately
+2. Call cybercrime helpline: 1930
+3. Report at cybercrime.gov.in
+4. Note all transaction IDs as evidence
+
+## Best Practices for QR Display
+- Print QR code minimum A5 size so it scans easily
+- Laminate the printout for durability
+- Write your business name and amount range below the QR
+- Keep a backup copy of your QR code image on phone
+- Paste a small notice: "We accept PhonePe, GPay, Paytm, BHIM"

@@ -1,0 +1,88 @@
+# Basic Business Record-Keeping for Street Vendors
+
+## Why Keep Records?
+1. Know if you are making profit or loss
+2. Get loans — banks ask for business records
+3. Pay correct taxes (if applicable)
+4. Plan purchases better
+5. Identify best-selling products
+6. Prove business income for PM SVANidhi and other schemes
+
+## Simple Daily Record System (No Computer Needed)
+
+### Daily Cash Book
+Buy a Rs. 20 notebook. Every day record:
+
+Morning:
+- Cash in hand (opening balance)
+- Stock purchased (write item, quantity, amount paid)
+
+During Day:
+- Total sales received (cash + UPI separately)
+
+Evening:
+- Cash in hand (closing balance)
+- Simple check: Opening balance + Sales - Purchases = Closing balance
+
+### Weekly Summary
+At end of each week:
+- Total Sales for week
+- Total Purchases for week
+- Profit = Sales - Purchases - Other expenses (rent, transport, etc.)
+
+## Free Digital Tools
+
+PhonePe / Google Pay Transaction History:
+- Download monthly statement from app
+- Shows all UPI transactions with date, amount, customer UPI ID
+- No extra work needed — automatically maintained
+
+Paytm Business App:
+- Shows daily sales report automatically
+- Can download as PDF
+- Share with bank for loan applications
+
+Simple Khata App (Free — specifically for Indian small businesses):
+- Track credit given to customers (udhaar)
+- Send payment reminders via WhatsApp automatically
+- Track who owes you money
+- Free download on Play Store
+
+OkCredit App (Free):
+- Record cash and digital transactions
+- Track credit and debit
+- Available in Hindi, Telugu, Tamil, Marathi, Kannada, English
+- Sends automatic reminders to customers who owe money
+
+## Understanding Your Business Numbers
+
+Gross Profit = Sales Revenue - Cost of Goods Sold
+Net Profit = Gross Profit - All Expenses (rent, electricity, transport, packaging)
+
+If your net profit is below 20%, review:
+- Are you buying at the best price? (Negotiate with suppliers)
+- Is wastage too high? (Improve storage, buy smaller quantities more frequently)
+- Are your prices competitive but profitable?
+
+## GST for Small Vendors
+If annual turnover is below Rs. 20 lakh (Rs. 10 lakh for special category states), GST registration is not required.
+If you supply to companies that need invoices, voluntary GST registration helps you get business.
+Consult a local accountant before registering.
+
+## Keeping Records for Bank Loans
+Banks typically ask for:
+- 6 months of bank statements (keep digital payments for this)
+- Sales records (your daily notebook or app data)
+- Business existence proof (utility bill at stall location, or ULB certificate)
+- Aadhaar and PAN card
+
+Tip: Starting digital payments even for Rs. 50-100 transactions creates a bank-visible income record, which helps enormously when applying for loans.
+
+## Simple Expense Categories to Track
+1. Stock purchases (vegetables, materials, etc.)
+2. Transport/auto to market and back
+3. Stall rental or spot fee to municipal authority
+4. Packaging materials (bags, containers)
+5. Phone bill (for WhatsApp, UPI, business use)
+6. Any hired help wages
+7. Equipment repairs or replacements

@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Vendor Digitalization Agent</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- ─── Header ─────────────────────────────────────────────────── -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">🛒</span>
+        <div>
+          <span class="brand-name">Street Vendor</span>
+          <span class="brand-sub">Digitalization Agent</span>
+        </div>
+      </div>
+      <div class="header-badges">
+        <span class="badge badge-ibm">IBM Granite</span>
+        <span class="badge badge-rag">RAG Powered</span>
+        <span id="demo-badge" class="badge badge-demo hidden">Demo Mode</span>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-btn active" data-page="dashboard">Dashboard</button>
+        <button class="nav-btn" data-page="profile">Business Profile</button>
+        <button class="nav-btn" data-page="schemes">Gov Schemes</button>
+        <button class="nav-btn" data-page="marketing">Marketing</button>
+        <button class="nav-btn" data-page="customer">Customer</button>
+        <button class="nav-btn" data-page="advisor">AI Advisor</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+
+    <!-- ═══ DASHBOARD PAGE ══════════════════════════════════════════ -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-hero">
+        <h1>AI-Powered Business Growth for Street Vendors</h1>
+        <p class="hero-sub">Get personalized digital strategies powered by IBM Granite AI. Enter your business details below to receive tailored advice.</p>
+      </div>
+
+      <div class="dashboard-grid">
+        <!-- Left: AI Query Form -->
+        <div class="card advisor-form-card">
+          <h2 class="card-title">🤖 Ask Your AI Advisor</h2>
+          <form id="advisor-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adv-business-type">Business Type <span class="req">*</span></label>
+                <select id="adv-business-type" name="business_type" required>
+                  <option value="">Select business type…</option>
+                  <option>Fruits &amp; Vegetables</option>
+                  <option>Street Food / Snacks</option>
+                  <option>Clothing &amp; Garments</option>
+                  <option>Footwear</option>
+                  <option>Mobile Accessories</option>
+                  <option>Flowers</option>
+                  <option>Groceries</option>
+                  <option>Household Items</option>
+                  <option>Juice / Beverages</option>
+                  <option>Toys &amp; Games</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="adv-location">Location <span class="req">*</span></label>
+                <input id="adv-location" name="location" type="text" placeholder="e.g. Camp Area, Pune" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adv-language">Response Language</label>
+                <select id="adv-language" name="language">
+                  <option value="English">English</option>
+                  <option value="Hindi">Hindi</option>
+                  <option value="Telugu">Telugu</option>
+                  <option value="Tamil">Tamil</option>
+                  <option value="Marathi">Marathi</option>
+                  <option value="Kannada">Kannada</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adv-query">Your Question <span class="req">*</span></label>
+              <textarea id="adv-query" name="query" rows="3" placeholder="e.g. I sell fruits in Pune Camp area. Help me grow my business digitally." required></textarea>
+            </div>
+            <div id="advisor-form-error" class="form-error hidden"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="advisor-submit">
+                <span class="btn-text">Get AI Advice</span>
+                <span class="btn-spinner hidden">⏳ Analysing…</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="advisor-retry" style="display:none">Retry</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Right: Quick Stats -->
+        <div class="stats-column">
+          <div class="stat-card">
+            <div class="stat-icon">🏪</div>
+            <div class="stat-label">Business Types Supported</div>
+            <div class="stat-value">11+</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📚</div>
+            <div class="stat-label">Knowledge Documents</div>
+            <div class="stat-value">10</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🌐</div>
+            <div class="stat-label">Languages Supported</div>
+            <div class="stat-value">6</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🤖</div>
+            <div class="stat-label">AI Model</div>
+            <div class="stat-value" style="font-size:0.9rem">IBM Granite</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advisor Results -->
+      <div id="advisor-results" class="results-section hidden">
+        <div class="results-header">
+          <h2>📊 Your Personalized Business Plan</h2>
+          <div class="results-actions">
+            <button class="btn btn-outline" id="save-plan-btn">💾 Save Plan</button>
+            <button class="btn btn-outline" id="copy-plan-btn">📋 Copy All</button>
+          </div>
+        </div>
+        <div id="advisor-demo-notice" class="demo-notice hidden">
+          ⚠️ <strong>Demo Mode</strong> — Showing sample responses. Configure IBM watsonx.ai credentials for live AI advice.
+        </div>
+        <div class="results-grid" id="advisor-cards-grid">
+          <!-- Cards injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BUSINESS PROFILE PAGE ════════════════════════════════════ -->
+    <section id="page-profile" class="page hidden">
+      <div class="page-header">
+        <h1>Business Profile Generator</h1>
+        <p>Create a professional digital profile for your business — for Google Maps, WhatsApp, and social media.</p>
+      </div>
+      <div class="two-col-layout">
+        <div class="card">
+          <h2 class="card-title">📝 Business Details</h2>
+          <form id="profile-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-vendor-name">Your Name <span class="req">*</span></label>
+                <input id="prof-vendor-name" name="vendor_name" type="text" placeholder="e.g. Ramesh Kumar" required />
+              </div>
+              <div class="form-group">
+                <label for="prof-business-name">Business Name (if any)</label>
+                <input id="prof-business-name" name="business_name" type="text" placeholder="e.g. Ramesh Fresh Fruits" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-business-type">Business Type <span class="req">*</span></label>
+                <select id="prof-business-type" name="business_type" required>
+                  <option value="">Select…</option>
+                  <option>Fruits &amp; Vegetables</option>
+                  <option>Street Food / Snacks</option>
+                  <option>Clothing &amp; Garments</option>
+                  <option>Footwear</option>
+                  <option>Mobile Accessories</option>
+                  <option>Flowers</option>
+                  <option>Groceries</option>
+                  <option>Household Items</option>
+                  <option>Juice / Beverages</option>
+                  <option>Toys &amp; Games</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="prof-location">Location <span class="req">*</span></label>
+                <input id="prof-location" name="location" type="text" placeholder="e.g. Connaught Place, Delhi" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="prof-products">Products / Services <span class="req">*</span></label>
+              <input id="prof-products" name="products" type="text" placeholder="e.g. Seasonal fruits, fresh vegetables, coconuts" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prof-hours">Operating Hours</label>
+                <input id="prof-hours" name="operating_hours" type="text" placeholder="e.g. 7 AM to 8 PM daily" />
+              </div>
+              <div class="form-group">
+                <label for="prof-lang">Language</label>
+                <select id="prof-lang" name="preferred_language">
+                  <option>English</option><option>Hindi</option><option>Telugu</option>
+                  <option>Tamil</option><option>Marathi</option><option>Kannada</option>
+                </select>
+              </div>
+            </div>
+            <div id="profile-form-error" class="form-error hidden"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="profile-submit">
+                <span class="btn-text">Generate Profile</span>
+                <span class="btn-spinner hidden">⏳ Generating…</span>
+              </button>
+              <button type="reset" class="btn btn-secondary">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card" id="profile-results-card">
+          <h2 class="card-title">✨ Generated Profile</h2>
+          <div id="profile-placeholder" class="result-placeholder">
+            <span>🏪</span>
+            <p>Fill in your business details and click Generate Profile to create your digital presence.</p>
+          </div>
+          <div id="profile-results" class="hidden">
+            <div id="profile-demo-notice" class="demo-notice hidden">
+              ⚠️ <strong>Demo Mode</strong> — Sample profile shown.
+            </div>
+            <div class="profile-field">
+              <div class="field-label">Business Name Suggestions</div>
+              <div id="prof-names" class="name-suggestions"></div>
+            </div>
+            <div class="profile-field">
+              <div class="field-label">Tagline</div>
+              <div id="prof-tagline" class="field-value"></div>
+              <button class="copy-btn" data-target="prof-tagline">Copy</button>
+            </div>
+            <div class="profile-field">
+              <div class="field-label">Short Description</div>
+              <div id="prof-short" class="field-value"></div>
+              <button class="copy-btn" data-target="prof-short">Copy</button>
+            </div>
+            <div class="profile-field">
+              <div class="field-label">Detailed Profile</div>
+              <div id="prof-detailed" class="field-value"></div>
+              <button class="copy-btn" data-target="prof-detailed">Copy</button>
+            </div>
+            <div class="profile-field">
+              <div class="field-label">Google Maps / JustDial Listing</div>
+              <div id="prof-listing" class="field-value"></div>
+              <button class="copy-btn" data-target="prof-listing">Copy</button>
+            </div>
+            <div class="profile-field">
+              <div class="field-label">Social Media Bio</div>
+              <div id="prof-social" class="field-value"></div>
+              <button class="copy-btn" data-target="prof-social">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ GOVERNMENT SCHEMES PAGE ══════════════════════════════════ -->
+    <section id="page-schemes" class="page hidden">
+      <div class="page-header">
+        <h1>Government Schemes &amp; Financial Support</h1>
+        <p>Find relevant government loans, subsidies, and support programs for your business.</p>
+      </div>
+      <div class="two-col-layout">
+        <div class="card">
+          <h2 class="card-title">🔍 Search Schemes</h2>
+          <form id="schemes-form" novalidate>
+            <div class="form-group">
+              <label for="sch-business-type">Business Type</label>
+              <select id="sch-business-type" name="business_type">
+                <option value="">Any business type</option>
+                <option>Fruits &amp; Vegetables</option>
+                <option>Street Food / Snacks</option>
+                <option>Clothing &amp; Garments</option>
+                <option>Footwear</option>
+                <option>Mobile Accessories</option>
+                <option>Flowers</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sch-state">State</label>
+                <select id="sch-state" name="state">
+                  <option value="">Any state</option>
+                  <option>Andhra Pradesh</option><option>Delhi</option><option>Gujarat</option>
+                  <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+                  <option>Maharashtra</option><option>Rajasthan</option><option>Tamil Nadu</option>
+                  <option>Telangana</option><option>Uttar Pradesh</option><option>West Bengal</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sch-vendor-type">Vendor Type</label>
+                <select id="sch-vendor-type" name="vendor_type">
+                  <option value="">Any</option>
+                  <option value="individual">Individual</option>
+                  <option value="women">Women Entrepreneur</option>
+                  <option value="sc_st">SC/ST</option>
+                  <option value="youth">Youth (Under 35)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="sch-support-type">Support Needed</label>
+              <select id="sch-support-type" name="support_type">
+                <option value="">Any type</option>
+                <option value="loan">Working Capital Loan</option>
+                <option value="subsidy">Subsidy / Grant</option>
+                <option value="registration">Business Registration</option>
+                <option value="training">Skill Training</option>
+                <option value="insurance">Insurance</option>
+              </select>
+            </div>
+            <div id="schemes-form-error" class="form-error hidden"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="schemes-submit">
+                <span class="btn-text">Search Schemes</span>
+                <span class="btn-spinner hidden">⏳ Searching…</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="schemes-results-area">
+          <div id="schemes-demo-notice" class="demo-notice hidden">
+            ⚠️ <strong>Demo Mode</strong> — Showing sample schemes. Always verify from official government sources.
+          </div>
+          <div id="schemes-placeholder" class="result-placeholder">
+            <span>🏛️</span>
+            <p>Search for government schemes relevant to your business type and location.</p>
+          </div>
+          <div id="schemes-results" class="hidden">
+            <div class="verification-notice">
+              📢 <strong>Important:</strong> Policy details, loan amounts, and eligibility criteria change periodically. Always verify from the official government source before applying.
+            </div>
+            <div id="schemes-cards-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ MARKETING STUDIO PAGE ════════════════════════════════════ -->
+    <section id="page-marketing" class="page hidden">
+      <div class="page-header">
+        <h1>Marketing Studio</h1>
+        <p>Generate ready-to-use marketing content for WhatsApp, social media, and printed posters.</p>
+      </div>
+      <div class="two-col-layout">
+        <div class="card">
+          <h2 class="card-title">🎨 Content Generator</h2>
+          <form id="marketing-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mkt-business-type">Business Type <span class="req">*</span></label>
+                <select id="mkt-business-type" name="business_type" required>
+                  <option value="">Select…</option>
+                  <option>Fruits &amp; Vegetables</option><option>Street Food / Snacks</option>
+                  <option>Clothing &amp; Garments</option><option>Footwear</option>
+                  <option>Mobile Accessories</option><option>Flowers</option>
+                  <option>Groceries</option><option>Juice / Beverages</option><option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mkt-product">Product / Service <span class="req">*</span></label>
+                <input id="mkt-product" name="product" type="text" placeholder="e.g. Fresh watermelon, masala chai" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mkt-offer">Offer / Discount</label>
+                <input id="mkt-offer" name="offer" type="text" placeholder="e.g. Buy 2 get 1 free, 20% off" />
+              </div>
+              <div class="form-group">
+                <label for="mkt-festival">Festival / Occasion</label>
+                <input id="mkt-festival" name="festival" type="text" placeholder="e.g. Diwali, Holi, summer special" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="mkt-language">Language</label>
+                <select id="mkt-language" name="language">
+                  <option>English</option><option>Hindi</option><option>Telugu</option>
+                  <option>Tamil</option><option>Marathi</option><option>Kannada</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="mkt-tone">Tone</label>
+                <select id="mkt-tone" name="tone">
+                  <option value="Friendly and professional">Friendly</option>
+                  <option value="Energetic and exciting">Energetic</option>
+                  <option value="Warm and traditional">Warm &amp; Traditional</option>
+                  <option value="Simple and direct">Simple &amp; Direct</option>
+                </select>
+              </div>
+            </div>
+            <div id="marketing-form-error" class="form-error hidden"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="marketing-submit">
+                <span class="btn-text">Generate Content</span>
+                <span class="btn-spinner hidden">⏳ Creating…</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="marketing-regen" style="display:none">Regenerate</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📱 Generated Content</h2>
+          <div id="marketing-placeholder" class="result-placeholder">
+            <span>📣</span>
+            <p>Fill in your product and offer details to generate marketing content.</p>
+          </div>
+          <div id="marketing-results" class="hidden">
+            <div id="marketing-demo-notice" class="demo-notice hidden">
+              ⚠️ <strong>Demo Mode</strong> — Sample content shown.
+            </div>
+            <div class="marketing-item">
+              <div class="marketing-label">💬 WhatsApp Message</div>
+              <div id="mkt-whatsapp" class="marketing-content"></div>
+              <button class="copy-btn" data-target="mkt-whatsapp">Copy</button>
+            </div>
+            <div class="marketing-item">
+              <div class="marketing-label">📸 Social Media Caption</div>
+              <div id="mkt-social" class="marketing-content"></div>
+              <button class="copy-btn" data-target="mkt-social">Copy</button>
+            </div>
+            <div class="marketing-item">
+              <div class="marketing-label">🎁 Customer Offer</div>
+              <div id="mkt-offer-text" class="marketing-content"></div>
+              <button class="copy-btn" data-target="mkt-offer-text">Copy</button>
+            </div>
+            <div class="marketing-item">
+              <div class="marketing-label">🎉 Festival Promotion</div>
+              <div id="mkt-festival-text" class="marketing-content"></div>
+              <button class="copy-btn" data-target="mkt-festival-text">Copy</button>
+            </div>
+            <div class="marketing-item">
+              <div class="marketing-label">📌 Poster Text</div>
+              <div id="mkt-poster" class="marketing-content poster-content"></div>
+              <button class="copy-btn" data-target="mkt-poster">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ CUSTOMER ENGAGEMENT PAGE ═════════════════════════════════ -->
+    <section id="page-customer" class="page hidden">
+      <div class="page-header">
+        <h1>Customer Engagement Messages</h1>
+        <p>Generate ready-to-send WhatsApp messages for every customer interaction.</p>
+      </div>
+      <div class="two-col-layout">
+        <div class="card">
+          <h2 class="card-title">💬 Message Generator</h2>
+          <form id="customer-form" novalidate>
+            <div class="form-group">
+              <label for="cust-business-type">Business Type <span class="req">*</span></label>
+              <select id="cust-business-type" name="business_type" required>
+                <option value="">Select…</option>
+                <option>Fruits &amp; Vegetables</option><option>Street Food / Snacks</option>
+                <option>Clothing &amp; Garments</option><option>Footwear</option>
+                <option>Mobile Accessories</option><option>Flowers</option>
+                <option>Groceries</option><option>Juice / Beverages</option><option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Message Type <span class="req">*</span></label>
+              <div class="message-type-grid">
+                <label class="type-option">
+                  <input type="radio" name="message_type" value="welcome" checked />
+                  <span>👋 Welcome</span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="message_type" value="thank_you" />
+                  <span>🙏 Thank You</span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="message_type" value="repeat_customer_offer" />
+                  <span>🎁 Loyalty Offer</span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="message_type" value="review_request" />
+                  <span>⭐ Review Request</span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="message_type" value="festival_greeting" />
+                  <span>🎊 Festival Greeting</span>
+                </label>
+                <label class="type-option">
+                  <input type="radio" name="message_type" value="customer_reengagement" />
+                  <span>🔄 Re-engagement</span>
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cust-language">Language</label>
+              <select id="cust-language" name="language">
+                <option>English</option><option>Hindi</option><option>Telugu</option>
+                <option>Tamil</option><option>Marathi</option><option>Kannada</option>
+              </select>
+            </div>
+            <div id="customer-form-error" class="form-error hidden"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="customer-submit">
+                <span class="btn-text">Generate Message</span>
+                <span class="btn-spinner hidden">⏳ Generating…</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📨 Your Message</h2>
+          <div id="customer-placeholder" class="result-placeholder">
+            <span>💬</span>
+            <p>Select a message type and click Generate to create a ready-to-send customer message.</p>
+          </div>
+          <div id="customer-result" class="hidden">
+            <div id="customer-demo-notice" class="demo-notice hidden">
+              ⚠️ <strong>Demo Mode</strong> — Sample message shown.
+            </div>
+            <div class="message-preview-box">
+              <div class="message-meta">
+                <span id="cust-msg-type" class="msg-type-badge"></span>
+                <span id="cust-lang-badge" class="lang-badge"></span>
+                <span id="cust-char-count" class="char-count"></span>
+              </div>
+              <div id="cust-message-text" class="message-text"></div>
+            </div>
+            <div class="form-actions" style="margin-top:1rem">
+              <button class="btn btn-primary" id="copy-customer-msg">📋 Copy Message</button>
+              <button class="btn btn-secondary" id="regenerate-customer-msg">Regenerate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ AI ADVISOR PAGE ══════════════════════════════════════════ -->
+    <section id="page-advisor" class="page hidden">
+      <div class="page-header">
+        <h1>AI Business Advisor</h1>
+        <p>Have a detailed conversation with your AI advisor. Get advice, translate responses, and save your plans.</p>
+      </div>
+      <div class="advisor-layout">
+        <div class="card advisor-query-card">
+          <h2 class="card-title">💡 Ask a Question</h2>
+          <form id="advisor2-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adv2-business-type">Business Type <span class="req">*</span></label>
+                <select id="adv2-business-type" name="business_type" required>
+                  <option value="">Select…</option>
+                  <option>Fruits &amp; Vegetables</option><option>Street Food / Snacks</option>
+                  <option>Clothing &amp; Garments</option><option>Footwear</option>
+                  <option>Mobile Accessories</option><option>Flowers</option>
+                  <option>Groceries</option><option>Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="adv2-location">Location <span class="req">*</span></label>
+                <input id="adv2-location" name="location" type="text" placeholder="e.g. T. Nagar, Chennai" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="adv2-query">Your Question <span class="req">*</span></label>
+              <textarea id="adv2-query" name="query" rows="4" placeholder="Ask anything about growing your business digitally…" required></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="adv2-language">Response Language</label>
+                <select id="adv2-language" name="language">
+                  <option>English</option><option>Hindi</option><option>Telugu</option>
+                  <option>Tamil</option><option>Marathi</option><option>Kannada</option>
+                </select>
+              </div>
+            </div>
+            <div id="advisor2-form-error" class="form-error hidden"></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" id="advisor2-submit">
+                <span class="btn-text">Get Advice</span>
+                <span class="btn-spinner hidden">⏳ Thinking…</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Translate Panel -->
+          <div id="translate-panel" class="translate-panel hidden">
+            <h3>🌐 Translate Response</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="trans-language">Translate to</label>
+                <select id="trans-language">
+                  <option>Hindi</option><option>Telugu</option><option>Tamil</option>
+                  <option>Marathi</option><option>Kannada</option><option>English</option>
+                </select>
+              </div>
+              <div class="form-group" style="display:flex;align-items:flex-end">
+                <button class="btn btn-outline" id="translate-btn">Translate</button>
+              </div>
+            </div>
+            <div id="translation-result" class="hidden">
+              <div id="translated-text" class="translated-text"></div>
+              <button class="copy-btn" data-target="translated-text">Copy Translation</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="advisor-conversation">
+          <div id="advisor-conversation-list" class="conversation-list">
+            <div class="conv-placeholder">
+              <span>🤖</span>
+              <p>Your conversation with the AI advisor will appear here.</p>
+            </div>
+          </div>
+          <div id="advisor-conv-actions" class="conv-actions hidden">
+            <button class="btn btn-outline" id="save-conv-btn">💾 Save Plan</button>
+            <button class="btn btn-outline" id="copy-conv-btn">📋 Copy Advice</button>
+            <button class="btn btn-outline" id="clear-conv-btn">🗑️ Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Street Vendor Digitalization Agent — Powered by IBM Granite via watsonx.ai</span>
+      <span class="footer-sep">|</span>
+      <span>RAG Pipeline: TF-IDF Retrieval</span>
+    </div>
+  </footer>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script src="/js/profile.js"></script>
+  <script src="/js/schemes.js"></script>
+  <script src="/js/marketing.js"></script>
+  <script src="/js/customer.js"></script>
+  <script src="/js/advisor.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
